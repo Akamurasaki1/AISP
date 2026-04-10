@@ -33,10 +33,12 @@ if __name__ == "__main__":
 set x 1
 loop 3
   print x
-  set x 2
+  set x 5
 end
 if x == 2
   print "x is two"
+if x != 2
+  print "x is not two"
 end
 """
 
