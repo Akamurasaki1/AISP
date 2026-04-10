@@ -1,0 +1,226 @@
+=== AISP Code ===
+
+set x 1
+loop 3
+  print x
+  set x 2
+end
+if x == 2
+  print "x is two"
+end
+
+
+=== IR (JSON) ===
+[
+  {
+    "op": "set",
+    "args": [
+      "x",
+      {
+        "type": "literal",
+        "value": 1,
+        "value_type": "int"
+      }
+    ]
+  },
+  {
+    "op": "loop",
+    "count": {
+      "type": "literal",
+      "value": 3,
+      "value_type": "int"
+    },
+    "body": [
+      {
+        "op": "print",
+        "args": [
+          {
+            "type": "var",
+            "name": "x"
+          }
+        ]
+      },
+      {
+        "op": "set",
+        "args": [
+          "x",
+          {
+            "type": "literal",
+            "value": 2,
+            "value_type": "int"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "op": "if",
+    "cond": {
+      "type": "binary",
+      "left": {
+        "type": "var",
+        "name": "x"
+      },
+      "op": "==",
+      "right": {
+        "type": "literal",
+        "value": 2,
+        "value_type": "int"
+      }
+    },
+    "body": [
+      {
+        "op": "print",
+        "args": [
+          {
+            "type": "literal",
+            "value": "x is two",
+            "value_type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]
+
+=== Tokens ===
+0 Token(opcode='PUSH_CONST', args=[1], debug='set x')
+1 Token(opcode='SET_VAR', args=['x'], debug='set x')
+2 Token(opcode='PUSH_CONST', args=[3], debug='loop#0')
+3 Token(opcode='BEGIN_LOOP', args=[0], debug='loop#0')
+4 Token(opcode='LOAD_VAR', args=['x'], debug='print')
+5 Token(opcode='PRINT', args=[], debug='print')
+6 Token(opcode='PUSH_CONST', args=[2], debug='set x')
+7 Token(opcode='SET_VAR', args=['x'], debug='set x')
+8 Token(opcode='LOOP_ITER', args=[0], debug='loop#0')
+9 Token(opcode='JUMP_IF_LOOP', args=[4, 0], debug='loop#0')
+10 Token(opcode='LOAD_VAR', args=['x'], debug='cond#0')
+11 Token(opcode='PUSH_CONST', args=[2], debug='cond#0')
+12 Token(opcode='OP_EQ', args=[], debug='cond#0')
+13 Token(opcode='JUMP_IF_FALSE', args=[16], debug='if cond#0 false jump')
+14 Token(opcode='PUSH_CONST', args=['x is two'], debug='print')
+15 Token(opcode='PRINT', args=[], debug='print')
+
+=== Execution Output & Logs ===
+1
+1
+2
+2
+2
+2
+x is two
+x is two
+
+=== Detailed Logs ===
+Step 0: PC 0 -> 1, OP=PUSH_CONST, ARGS=[1]
+  Stack: [] -> [1]
+  Env  : {} -> {}
+
+Step 1: PC 1 -> 2, OP=SET_VAR, ARGS=['x']
+  Stack: [1] -> []
+  Env  : {} -> {'x': 1}
+
+Step 2: PC 2 -> 3, OP=PUSH_CONST, ARGS=[3]
+  Stack: [] -> [3]
+  Env  : {'x': 1} -> {'x': 1}
+
+Step 3: PC 3 -> 4, OP=BEGIN_LOOP, ARGS=[0]
+  Stack: [3] -> []
+  Env  : {'x': 1} -> {'x': 1}
+
+Step 4: PC 4 -> 5, OP=LOAD_VAR, ARGS=['x']
+  Stack: [] -> [1]
+  Env  : {'x': 1} -> {'x': 1}
+
+Step 5: PC 5 -> 6, OP=PRINT, ARGS=[]
+  Stack: [1] -> []
+  Env  : {'x': 1} -> {'x': 1}
+
+Step 6: PC 6 -> 7, OP=PUSH_CONST, ARGS=[2]
+  Stack: [] -> [2]
+  Env  : {'x': 1} -> {'x': 1}
+
+Step 7: PC 7 -> 8, OP=SET_VAR, ARGS=['x']
+  Stack: [2] -> []
+  Env  : {'x': 1} -> {'x': 2}
+
+Step 8: PC 8 -> 9, OP=LOOP_ITER, ARGS=[0]
+  Stack: [] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 9: PC 9 -> 4, OP=JUMP_IF_LOOP, ARGS=[4, 0]
+  Stack: [] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 10: PC 4 -> 5, OP=LOAD_VAR, ARGS=['x']
+  Stack: [] -> [2]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 11: PC 5 -> 6, OP=PRINT, ARGS=[]
+  Stack: [2] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 12: PC 6 -> 7, OP=PUSH_CONST, ARGS=[2]
+  Stack: [] -> [2]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 13: PC 7 -> 8, OP=SET_VAR, ARGS=['x']
+  Stack: [2] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 14: PC 8 -> 9, OP=LOOP_ITER, ARGS=[0]
+  Stack: [] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 15: PC 9 -> 4, OP=JUMP_IF_LOOP, ARGS=[4, 0]
+  Stack: [] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 16: PC 4 -> 5, OP=LOAD_VAR, ARGS=['x']
+  Stack: [] -> [2]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 17: PC 5 -> 6, OP=PRINT, ARGS=[]
+  Stack: [2] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 18: PC 6 -> 7, OP=PUSH_CONST, ARGS=[2]
+  Stack: [] -> [2]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 19: PC 7 -> 8, OP=SET_VAR, ARGS=['x']
+  Stack: [2] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 20: PC 8 -> 9, OP=LOOP_ITER, ARGS=[0]
+  Stack: [] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 21: PC 9 -> 10, OP=JUMP_IF_LOOP, ARGS=[4, 0]
+  Stack: [] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 22: PC 10 -> 11, OP=LOAD_VAR, ARGS=['x']
+  Stack: [] -> [2]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 23: PC 11 -> 12, OP=PUSH_CONST, ARGS=[2]
+  Stack: [2] -> [2, 2]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 24: PC 12 -> 13, OP=OP_EQ, ARGS=[]
+  Stack: [2, 2] -> [True]
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 25: PC 13 -> 14, OP=JUMP_IF_FALSE, ARGS=[16]
+  Stack: [True] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 26: PC 14 -> 15, OP=PUSH_CONST, ARGS=['x is two']
+  Stack: [] -> ['x is two']
+  Env  : {'x': 2} -> {'x': 2}
+
+Step 27: PC 15 -> 16, OP=PRINT, ARGS=[]
+  Stack: ['x is two'] -> []
+  Env  : {'x': 2} -> {'x': 2}
+
